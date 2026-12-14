@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+
+<link rel="stylesheet" href="menu.css">
+<script src="menu.js" defer></script>
+
+<title>Eleons - Update Log</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  margin: 0;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 220px;
+  max-width: 60vw;
+}
+
+.page-title {
+  margin-top: 15px;
+  font-size: 24px;
+}
+
+/* UPDATE LOG */
+.update-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.update-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.update-version {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.update-section {
+  margin-top: 14px;
+}
+
+.update-section h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.update-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.update-section li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.update-section li:last-child {
+  border-bottom: none;
+}
+
+/* LANG BUTTON */
+.lang-toggle {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lang-toggle button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: var(--lang-btn-bg);
+  color: var(--lang-btn);
+}
+
+.update-card {
+  position: relative;
+}
+
+.update-date {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* THEME */
+:root{
+  --bg: #f2f4f7;
+  --card: #ffffff;
+  --text: #111;
+  --border: #ccc;
+  --lang-btn: #fff;
+  --lang-btn-bg: #444;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0f1217;
+    --card: #181c24;
+    --text: #fff;
+    --border: #2a2f3a;
+    --lang-btn: #111;
+    --lang-btn-bg: #fff;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="assets/Eleons-logo.png" class="logo">
+  <h1 id="title" class="page-title"></h1>
+</div>
+
+<div id="updateLogs" class="update-container"></div>
+
+<div class="lang-toggle">
+  <button id="langBtn"></button>
+</div>
+
+<script>
+const texts = {
+  pt: { title: "Update Log", btn: "🇧🇷 PT", added: "Adicionado:", improved: "Melhorado:", others: "Outros:" },
+  en: { title: "Update Log", btn: "🇺🇸 EN", added: "Added:", improved: "Improved:", others: "Others:" }
+};
+
+/* Versões */
+const updateLogs = {
+  "v1.0.0": {
+    date: "2026-01-18",
+    pt: {
+      added: [
+        "• Site pronto para ser utilizado!",
+        "• Calculadora de Fraquezas e Resistências;",
+        "• Lista de Itens do Eleons;",
+        "• Mapas de Dungeons."
+      ],
+      improved: [
+        "• Adicionado Barra Lateral para melhor locomoção entre páginas."
+      ],
+      others: [
+        "• Pequenos ajustes visuais."
+      ]
+    },
+    en: {
+      added: [
+        "• Site ready to be used!",
+        "• Weakness & Resistance Calculator;",
+        "• Eleons Items List;",
+        "• Dungeon Maps."
+      ],
+      improved: [
+        "• Sidebar added for better navigation between pages."
+      ],
+      others: [
+        "• Minor visual adjustments."
+      ]
+    }
+  },
+    "v1.0.1": {
+    date: "2026-02-19",
+    pt: {
+      added: [
+        "• Página dos Treinadores! Para que consiga sempre saber o Treinador que deseja enfrentar!"
+      ],
+      improved: [
+        "• Adicionado indicadores nos mapas e legenda que diz o que cada indicador é."
+      ],
+      others: [
+        "• Pequenos ajustes visuais.", "• Arrumado pequenos Bugs."
+      ]
+    },
+    en: {
+      added: [
+        "• Trainers' Page! So you can always find out which Trainer you want to Battle!"
+      ],
+      improved: [
+        "• Added indicators to the maps and a legend explaining what each indicator represents."
+      ],
+      others: [
+        "• Minor visual adjustments;", "• Fixed little Bugs."
+      ]
+    }
+  },
+  "v1.0.2": {
+    date: "2026-03-16",
+    pt: {
+      added: [
+        "• Adicionado um FAQ sobre o Site na página inicial;",
+        "• Adicionada a Moves Database! Onde poderá ver sobre todos os Moves existentes do jogo."
+      ],
+      improved: [
+        "• Melhorado a UI, principalmente para Mobiles para ficar mais adequado."
+      ],
+      others: [
+        "• Arrumado pequenos Bugs;",
+        "• Pequenos ajustes visuais."
+      ]
+    },
+    en: {
+      added: [
+        "• Added a Site FAQ on the homepage;",
+        "• Added Moves Database! Where you can see all existing Moves in the game."
+      ],
+      improved: [
+        "• Improved UI, especially for Mobiles to be more suitable."
+      ],
+      others: [
+        "• Fixed small Bugs;",
+        "• Small visual adjustments."
+      ]
+    }
+  }
+};
+
+function formatDate(dateStr) {
+  // Dividimos a string da data para evitar o fuso horário UTC
+  const [year, month, day] = dateStr.split('-');
+  const d = new Date(year, month - 1, day); 
+
+  return d.toLocaleDateString(
+    lang === "pt" ? "pt-BR" : "en-US",
+    { day: "2-digit", month: "short", year: "numeric" }
+  );
+}
+
+let lang = localStorage.getItem("siteLang") || "pt";
+
+function renderUpdates() {
+  const container = document.getElementById("updateLogs");
+  container.innerHTML = "";
+
+  Object.entries(updateLogs).reverse().forEach(([version, data]) => {
+    const log = data[lang];
+    const card = document.createElement("div");
+    card.className = "update-card";
+
+    card.innerHTML = `
+  <div class="update-version">${version}</div>
+
+  <div class="update-section">
+    <h3>${texts[lang].added}</h3>
+    <ul>${log.added.map(i => `<li>${i}</li>`).join("")}</ul>
+  </div>
+
+  <div class="update-section">
+    <h3>${texts[lang].improved}</h3>
+    <ul>${log.improved.map(i => `<li>${i}</li>`).join("")}</ul>
+  </div>
+
+  ${log.others ? `
+  <div class="update-section">
+    <h3>${texts[lang].others}</h3>
+    <ul>${log.others.map(i => `<li>${i}</li>`).join("")}</ul>
+  </div>
+  ` : ""}
+
+  <div class="update-date">
+  ${data.date ? formatDate(data.date) : ""}
+</div>
+`;
+
+    container.appendChild(card);
+  });
+}
+
+function updateLang() {
+  title.textContent = texts[lang].title;
+  langBtn.textContent = texts[lang].btn;
+  renderUpdates();
+
+  if (typeof updateMenuLang === "function") {
+    updateMenuLang();
+  }
+}
+
+langBtn.onclick = () => {
+  lang = lang === "pt" ? "en" : "pt";
+  localStorage.setItem("siteLang", lang);
+  updateLang();
+};
+
+updateLang();
+</script>
+
+</body>
+</html>
