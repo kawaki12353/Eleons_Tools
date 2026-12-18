@@ -34,14 +34,15 @@
             --cat-transformation: #30FF79;
 
             /* Cores dos Tipos (ATUALIZADAS) */
-            --element-neutral: #e6e5e3;   --element-fighting: #e5901b;
-            --element-fire: #e60000;       --element-water: #00b0e6;
-            --element-nature: #24e30c;     --element-earth: #8a5e39;
-            --element-wind: #59e657;       --element-ice: #00ffe1;
-            --element-lightning: #ffe100;  --element-soul: #89a2e6;
-            --element-psychic: #e66ae0;    --element-poison: #ac8fff;
-            --element-light: #decc7c;      --element-dark: #262626;
-            --element-demon: #b00000;      --element-beast: #aa6272;
+            --element-basic: #9a9a9a;     --element-flora: #2bb656;
+            --element-water: #5876c6;     --element-fire: #f16a1b;
+            --element-electric: #f6e01b;  --element-earth: #a86b56;
+            --element-dark: #433d4f;      --element-frost: #b4d1d4;
+            --element-metal: #68738c;     --element-air: #7cb6a4;
+            --element-martial: #d94336;   --element-psychic: #e2389b;
+            --element-soul: #66499e;      --element-bug: #92c83e;
+            --element-toxic: #8c487c;     --element-fairy: #e8cfc6;
+            --element-mystic: #1a8a6d;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -646,7 +647,7 @@ const texts = {
     }
 };
 
-const typeKeys = ["neutral", "fighting", "fire", "water", "nature", "earth", "wind", "ice", "lightning", "soul", "psychic", "poison", "light", "dark", "demon", "beast"];
+const typeKeys = ["basic", "flora", "water", "fire", "electric", "earth", "dark", "frost", "metal", "air", "martial", "psychic", "soul", "bug", "toxic", "fairy", "mystic"];
 const catKeys = ["physical", "special", "status", "transformation"];
 
 function capitalize(str) {
