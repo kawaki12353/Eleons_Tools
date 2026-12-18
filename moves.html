@@ -334,7 +334,7 @@
         }
 
         /* --- Estilo Botão Eleon Move --- */
-        .find-animon-btn {
+        .find-eleon-btn {
             background: var(--accent-blue);
             color: white;
             border: none;
@@ -346,7 +346,7 @@
             margin-top: 10px;
             transition: opacity 0.2s;
         }
-        .find-animon-btn:hover { opacity: 0.9; }
+        .find-eleon-btn:hover { opacity: 0.9; }
 
         /* --- Upgrade Skills Styling --- */
         .upgrade-section {
@@ -417,7 +417,7 @@
         }
 
         /* --- Botões de Tab no Modal de Eleons --- */
-        .animon-tab-buttons {
+        .eleon-tab-buttons {
             display: flex;
             justify-content: center;
             gap: 10px;
@@ -446,7 +446,7 @@
             pointer-events: none;
         }
 
-        .close-animon-list {
+        .close-eleon-list {
             position: absolute;
             top: 15px;
             right: 15px;
@@ -458,24 +458,24 @@
         }
 
         @media (max-width: 768px) {
-            .animon-modal-full {
+            .eleon-modal-full {
                 height: 100% !important;
                 border-radius: 0 !important;
             }
-            .close-animon-list { display: block; }
+            .close-eleon-list { display: block; }
         }
 
-        .animon-item {
+        .eleon-item {
             display: flex;
             align-items: center;
             gap: 15px;
             padding: 10px;
             border-bottom: 1px solid var(--border);
         }
-        .animon-item img { width: 40px; height: 40px; object-fit: contain; }
-        .animon-item-info { flex: 1; }
-        .animon-item-name { font-weight: bold; }
-        .animon-item-level { font-size: 12px; color: var(--text-secondary); }
+        .eleon-item img { width: 40px; height: 40px; object-fit: contain; }
+        .eleon-item-info { flex: 1; }
+        .eleon-item-name { font-weight: bold; }
+        .eleon-item-level { font-size: 12px; color: var(--text-secondary); }
 
         .lang-toggle {
             position: fixed; bottom: 10px; left: 50%;
@@ -521,7 +521,7 @@
 <body>
 
 <header class="header">
-    <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Logo">
+    <img src="assets/Eleons-logo.png" class="logo" alt="Logo">
 </header>
 
 <h2 class="map-title" id="pageTitle"></h2>
@@ -550,23 +550,23 @@
         <div class="modal-scroll-body" id="modalScrollBody">
             <div class="modal-desc" id="modalDesc"></div>
             <div id="upgradeContainer"></div>
-            <button id="findAnimonBtn" class="find-animon-btn"></button>
+            <button id="findEleonBtn" class="find-eleon-btn"></button>
         </div>
     </div>
 </div>
 
-<div class="modal-overlay" id="animonModalOverlay" onclick="closeAnimonModal()" style="z-index: 1100;">
-    <div class="modal-content secondary-modal-content animon-modal-full" onclick="event.stopPropagation()">
-        <span class="close-animon-list" onclick="closeAnimonModal()">✕</span>
+<div class="modal-overlay" id="eleonModalOverlay" onclick="closeEleonModal()" style="z-index: 1100;">
+    <div class="modal-content secondary-modal-content eleon-modal-full" onclick="event.stopPropagation()">
+        <span class="close-eleon-list" onclick="closeEleonModal()">✕</span>
         <div class="modal-title-container">
-            <h3 id="animonModalTitle" style="margin-top: 10px; text-align: center;"></h3>
-            <div class="animon-tab-buttons">
-                <button id="btnTabLevel" class="tab-btn active" onclick="switchAnimonTab('level')">Level</button>
-                <button id="btnTabScroll" class="tab-btn" onclick="switchAnimonTab('scroll')">Scroll</button>
+            <h3 id="eleonModalTitle" style="margin-top: 10px; text-align: center;"></h3>
+            <div class="eleon-tab-buttons">
+                <button id="btnTabLevel" class="tab-btn active" onclick="switchEleonTab('level')">Level</button>
+                <button id="btnTabScroll" class="tab-btn" onclick="switchEleonTab('scroll')">Scroll</button>
                 <button id="btnTabFuture" class="tab-btn disabled" disabled>???</button>
             </div>
         </div>
-        <div id="animonListContainer" style="overflow-y: auto; flex: 1;"></div>
+        <div id="eleonListContainer" style="overflow-y: auto; flex: 1;"></div>
     </div>
 </div>
 
@@ -577,13 +577,13 @@
 <script src="utils/color-parser.js"></script>
 <script src="database/attributes.js"></script>
 <script src="database/moves.js"></script>
-<script src="database/animons.js"></script> 
+<script src="database/eleons.js"></script> 
 <script>
 let lang = localStorage.getItem("siteLang") || "pt";
 let selectedType = "";
 let selectedCat = "";
-let currentAnimonMove = "";
-let currentAnimonTab = "level";
+let currentEleonMove = "";
+let currentEleonTab = "level";
 let openedMoveBalloon = null;
 
 function getMoveAttributes(moveName) {
@@ -761,7 +761,7 @@ function openModal(move) {
     const dataContainer = document.getElementById("modalData");
     const descContainer = document.getElementById("modalDesc");
     const upgradeContainer = document.getElementById("upgradeContainer");
-    const findBtn = document.getElementById("findAnimonBtn");
+    const findBtn = document.getElementById("findEleonBtn");
     const cat = move.attack.toLowerCase();
 
     scrollBody.scrollTop = 0;
@@ -851,7 +851,7 @@ function openModal(move) {
     }
 
     findBtn.textContent = texts[lang].btnFind;
-    findBtn.onclick = () => openAnimonListModal(move.name);
+    findBtn.onclick = () => openEleonListModal(move.name);
 
     modal.classList.add("active");
 }
@@ -862,22 +862,22 @@ function closeModal() {
 }
 
 /* --- Funções para o Segundo Modal (Eleons) --- */
-function openAnimonListModal(moveName) {
-    currentAnimonMove = moveName;
-    currentAnimonTab = "level";
+function openEleonListModal(moveName) {
+    currentEleonMove = moveName;
+    currentEleonTab = "level";
 
-    const overlay = document.getElementById("animonModalOverlay");
-    const title = document.getElementById("animonModalTitle");
+    const overlay = document.getElementById("eleonModalOverlay");
+    const title = document.getElementById("eleonModalTitle");
 
     title.textContent = texts[lang].listHeader + moveName;
 
     // Verifica se existe algum Eleon com move de Scroll (level: "sc")
-    const hasScrollAnimons = animons.some(a => 
+    const hasScrollEleons = eleons.some(a => 
         a.movesList && a.movesList.some(m => m.name === moveName && m.level === "sc")
     );
 
     const btnScroll = document.getElementById("btnTabScroll");
-    if (hasScrollAnimons) {
+    if (hasScrollEleons) {
         btnScroll.disabled = false;
         btnScroll.classList.remove("disabled");
     } else {
@@ -885,64 +885,64 @@ function openAnimonListModal(moveName) {
         btnScroll.classList.add("disabled");
     }
 
-    renderAnimonList();
+    renderEleonList();
     overlay.classList.add("active");
 }
 
-function switchAnimonTab(tab) {
+function switchEleonTab(tab) {
     if (tab === "scroll") {
-        const hasScrollAnimons = animons.some(a => 
-            a.movesList && a.movesList.some(m => m.name === currentAnimonMove && m.level === "sc")
+        const hasScrollEleons = eleons.some(a => 
+            a.movesList && a.movesList.some(m => m.name === currentEleonMove && m.level === "sc")
         );
-        if (!hasScrollAnimons) return;
+        if (!hasScrollEleons) return;
     }
-    currentAnimonTab = tab;
-    renderAnimonList();
+    currentEleonTab = tab;
+    renderEleonList();
 }
 
-function renderAnimonList() {
-    const container = document.getElementById("animonListContainer");
+function renderEleonList() {
+    const container = document.getElementById("eleonListContainer");
     const btnLevel = document.getElementById("btnTabLevel");
     const btnScroll = document.getElementById("btnTabScroll");
 
-    if (currentAnimonTab === "level") {
+    if (currentEleonTab === "level") {
         btnLevel.classList.add("active");
         btnScroll.classList.remove("active");
-    } else if (currentAnimonTab === "scroll") {
+    } else if (currentEleonTab === "scroll") {
         btnScroll.classList.add("active");
         btnLevel.classList.remove("active");
     }
 
     container.innerHTML = "";
 
-    if (currentAnimonTab === "level") {
-        const results = animons.filter(a => 
-            a.movesList && a.movesList.some(m => m.name === currentAnimonMove && m.level !== "sc")
+    if (currentEleonTab === "level") {
+        const results = eleons.filter(a => 
+            a.movesList && a.movesList.some(m => m.name === currentEleonMove && m.level !== "sc")
         );
 
         if (results.length === 0) {
             container.innerHTML = `<p style="text-align:center; padding: 20px;">None found.</p>`;
         } else {
             results.forEach(a => {
-                const moveInfo = a.movesList.find(m => m.name === currentAnimonMove && m.level !== "sc");
+                const moveInfo = a.movesList.find(m => m.name === currentEleonMove && m.level !== "sc");
                 const item = document.createElement("div");
-                item.className = "animon-item";
+                item.className = "eleon-item";
                 item.innerHTML = `
                     <img src="${a.sprite}" onerror="this.src='assets/placeholder.png'">
-                    <div class="animon-item-info">
-                        <div class="animon-item-name">${a.name}</div>
-                        <div class="animon-item-level">Level: ${moveInfo.level}</div>
+                    <div class="eleon-item-info">
+                        <div class="eleon-item-name">${a.name}</div>
+                        <div class="eleon-item-level">Level: ${moveInfo.level}</div>
                     </div>
                 `;
                 container.appendChild(item);
             });
         }
-    } else if (currentAnimonTab === "scroll") {
-        const results = animons.filter(a => 
-            a.movesList && a.movesList.some(m => m.name === currentAnimonMove && m.level === "sc")
+    } else if (currentEleonTab === "scroll") {
+        const results = eleons.filter(a => 
+            a.movesList && a.movesList.some(m => m.name === currentEleonMove && m.level === "sc")
         );
 
-        const moveData = moves[currentAnimonMove] || Object.values(moves).find(m => m.name === currentAnimonMove);
+        const moveData = moves[currentEleonMove] || Object.values(moves).find(m => m.name === currentEleonMove);
         const scrollNum = (moveData && moveData.scroll !== undefined) ? moveData.scroll : "";
 
         if (results.length === 0) {
@@ -950,12 +950,12 @@ function renderAnimonList() {
         } else {
             results.forEach(a => {
                 const item = document.createElement("div");
-                item.className = "animon-item";
+                item.className = "eleon-item";
                 item.innerHTML = `
                     <img src="${a.sprite}" onerror="this.src='assets/placeholder.png'">
-                    <div class="animon-item-info">
-                        <div class="animon-item-name">${a.name}</div>
-                        <div class="animon-item-level">sc${scrollNum}</div>
+                    <div class="eleon-item-info">
+                        <div class="eleon-item-name">${a.name}</div>
+                        <div class="eleon-item-level">sc${scrollNum}</div>
                     </div>
                 `;
                 container.appendChild(item);
@@ -964,8 +964,8 @@ function renderAnimonList() {
     }
 }
 
-function closeAnimonModal() {
-    document.getElementById("animonModalOverlay").classList.remove("active");
+function closeEleonModal() {
+    document.getElementById("eleonModalOverlay").classList.remove("active");
 }
 
 function buildMenus() {
