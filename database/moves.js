@@ -1,0 +1,38 @@
+const moves = {
+  "Sand Bomb": {
+    id: 46,
+    name: "Sand Bomb",
+    desc_pt: "Colete areia para esmagar seu alvo com prioridade reduzida; isso o atingirá ignorando o Accuracy ou a evasão.",
+    desc_en: "Collect sand to crush your target with decreased priority, this will hit ignoring accuracy, or evasive.",
+    type: "earth",
+    attack: "special",
+    power: 65,
+    accuracy: 100,
+    pp: 15,
+    priority: -1,
+  },
+  "Wind Palm": {
+    id: 41,
+    name: "Wind Palm",
+    desc_pt: "O usuário carrega uma bola espiral de energia eólica e a empurra contra o oponente, fazendo-o girar no ar.",
+    desc_en: "The user charges a spiral ball of wind energy and shoves it into the opponent sending them spinning in the air.",
+    det_pt: "Tem chance de causar [004]Confusão[000] no oponente.",
+    det_en: "There is a chance it will cause [004]confusion[000] for the opponent.",
+    type: "wind",
+    attack: "physical",
+    power: 60,
+    accuracy: 80,
+    pp: 15,
+  },
+  "Energy Blast": {
+    id: 1,
+    name: "Energy Blast",
+    desc_pt: "Dispare uma rajada de energia contra o inimigo, causando dano!",
+    desc_en: "Fire a blast of energy at the enemy dealing damage!",
+    type: "neutral",
+    attack: "special",
+    power: 25,
+    accuracy: 100,
+    pp: 25,
+  }
+};
