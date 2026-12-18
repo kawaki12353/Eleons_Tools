@@ -1,6 +1,6 @@
 const moves = {
   "Sand Bomb": {
-    id: 46,
+    id: 3,
     name: "Sand Bomb",
     desc_pt: "Colete areia para esmagar seu alvo com prioridade reduzida; isso o atingirá ignorando o Accuracy ou a evasão.",
     desc_en: "Collect sand to crush your target with decreased priority, this will hit ignoring accuracy, or evasive.",
@@ -12,7 +12,7 @@ const moves = {
     priority: -1,
   },
   "Wind Palm": {
-    id: 41,
+    id: 2,
     name: "Wind Palm",
     desc_pt: "O usuário carrega uma bola espiral de energia eólica e a empurra contra o oponente, fazendo-o girar no ar.",
     desc_en: "The user charges a spiral ball of wind energy and shoves it into the opponent sending them spinning in the air.",
@@ -33,6 +33,6 @@ const moves = {
     attack: "status",
     power: 0,
     accuracy: 100,
-    pp: 25,
+    pp: 10,
   }
 };
