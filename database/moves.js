@@ -24,14 +24,14 @@ const moves = {
     accuracy: 80,
     pp: 15,
   },
-  "Energy Blast": {
+  "Hope": {
     id: 1,
-    name: "Energy Blast",
-    desc_pt: "Dispare uma rajada de energia contra o inimigo, causando dano!",
-    desc_en: "Fire a blast of energy at the enemy dealing damage!",
-    type: "neutral",
-    attack: "special",
-    power: 25,
+    name: "Hope",
+    desc_pt: "O usuário faz um desejo a uma estrela. No próximo turno, o aliado ativo é curado em 50% da Vida máxima do usuário.",
+    desc_en: "The user wishes upon a star. On the next turn, the active ally is healed for 50% of the user's maximum Health.",
+    type: "fairy",
+    attack: "status",
+    power: 0,
     accuracy: 100,
     pp: 25,
   }
