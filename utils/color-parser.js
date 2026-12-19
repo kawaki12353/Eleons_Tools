@@ -17,6 +17,7 @@ const COLOR_MAP = {
   "011": "#1f56ca", // Azul
   "012": "#ffffff", // Negrito
   "013": "#64b5f6", // Azul Claro
+  "014": "#fff8ba", // Amarelo Claro
   "000": "inherit"  // Restaura cor padrão (Fecha a tag)
 };
 
