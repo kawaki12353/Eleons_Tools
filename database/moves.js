@@ -27,8 +27,8 @@ const moves = {
   "Hope": {
     id: 1,
     name: "Hope",
-    desc_pt: "O usuário faz um desejo a uma estrela. No próximo turno, o aliado ativo é curado em 50% da Vida máxima do usuário.",
-    desc_en: "The user wishes upon a star. On the next turn, the active ally is healed for 50% of the user's maximum Health.",
+    desc_pt: "O usuário faz um desejo a uma estrela. No próximo turno, o aliado ativo é curado em [014]50%[000] da Vida máxima do usuário.",
+    desc_en: "The user wishes upon a star. On the next turn, the active ally is healed for [014]50%[000] of the user's maximum Health.",
     type: "fairy",
     attack: "status",
     power: 0,
