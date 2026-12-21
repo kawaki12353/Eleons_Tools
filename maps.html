@@ -234,6 +234,38 @@ body {
 .legend-chest .legend-color { background: #38c3ff; }
 .legend-interactive .legend-color { background: #a77a24; }
 
+/* WIP STRIPE BAR */
+.wip-bar {
+  max-width: 720px;
+  width: calc(100% - 32px);
+  margin: 24px auto;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px solid #111;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f5c400,
+    #f5c400 18px,
+    #111111 18px,
+    #111111 36px
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.wip-bar span {
+  background: #111111;
+  color: #f5c400;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  text-transform: uppercase;
+}
+
 @media (max-width: 768px) {
   .header { flex-direction: column; align-items: center; }
   .header-top { display: flex; justify-content: flex-end; width: 100%; }
@@ -274,107 +306,31 @@ body {
 </div>
 
 <h2 class="map-title" id="mapTitle"></h2>
-
-<div class="search-container">
-  <input type="text" id="searchInput" placeholder="Pesquisar mapa...">
 </div>
 
-<div class="map-list" id="mapList"></div>
+<div class="wip-bar" id="wipBar">
+  <span id="wipText"></span>
+</div>
 
 <div class="lang-toggle">
   <button id="langBtn"></button>
 </div>
 
 <script>
-const maps = [
-  { name: "Test1", file: "test1.png" },
-  { name: "Test2", file: "test2.png" }
-];
-
-const MAP_PATH = "assets/maps/";
-
-const mapList = document.getElementById("mapList");
-const searchInput = document.getElementById("searchInput");
 const langBtn = document.getElementById("langBtn");
+const wipText = document.getElementById("wipText");
 
 const texts = {
-  pt: { btn: "🇧🇷 PT", search: "Pesquisar mapa...", title:'Mapas de "Dungeons"', battle: "Batalhas", chest: "Baús", interactive: "Interagíveis" },
-  en: { btn: "🇺🇸 EN", search: "Search map...", title:'"Dungeons" Maps', battle: "Battles", chest: "Chests", interactive: "Interactives" }
+  pt: { btn: "🇧🇷 PT", search: "Pesquisar mapa...", title:'Mapas de "Dungeons"', wip: "Trabalho em Progresso", battle: "Batalhas", chest: "Baús", interactive: "Interagíveis" },
+  en: { btn: "🇺🇸 EN", search: "Search map...", title:'"Dungeons" Maps', wip: "Work in Progress", battle: "Battles", chest: "Chests", interactive: "Interactives" }
 };
 
 let lang = localStorage.getItem("siteLang") || "pt";
 
-function renderMaps(filter = "") {
-  mapList.innerHTML = "";
-
-  maps
-    .filter(m => m.name.toLowerCase().includes(filter))
-    .forEach(map => {
-      const item = document.createElement("div");
-      item.className = "map-item";
-
-      item.innerHTML = `
-       <div class="map-header">${map.name}</div>
-       <div class="map-content">
-        <div>
-         <img src="${MAP_PATH}${map.file}" alt="${map.name}">
-      
-         <div class="map-legend">
-          <div class="legend-box legend-battle">
-           <div class="legend-color"></div>
-           <span>${texts[lang].battle}</span>
-          </div>
-
-          <div class="legend-box legend-chest">
-           <div class="legend-color"></div>
-           <span>${texts[lang].chest}</span>
-          </div>
-
-          <div class="legend-box legend-interactive">
-           <div class="legend-color"></div>
-           <span>${texts[lang].interactive}</span>
-          </div>
-         </div>
-
-        </div>
-       </div>
-      `;
-
-      item.querySelector(".map-header").onclick = () => {
-        const isActive = item.classList.contains("active");
-
-        document.querySelectorAll(".map-item")
-          .forEach(i => i.classList.remove("active"));
-
-        if (!isActive) {
-          item.classList.add("active");
-        }
-      };
-
-      mapList.appendChild(item);
-    });
-}
-
-searchInput.addEventListener("input", () => {
-  renderMaps(searchInput.value.toLowerCase());
-});
-
 function updateLang() {
   langBtn.textContent = texts[lang].btn;
-  searchInput.placeholder = texts[lang].search;
   document.getElementById("mapTitle").textContent = texts[lang].title;
-}
-
-/* 🔥 NOVA FUNÇÃO (sem resetar mapas) */
-function updateLegends() {
-  document.querySelectorAll(".legend-battle span")
-    .forEach(el => el.textContent = texts[lang].battle);
-
-  document.querySelectorAll(".legend-chest span")
-    .forEach(el => el.textContent = texts[lang].chest);
-
-  document.querySelectorAll(".legend-interactive span")
-    .forEach(el => el.textContent = texts[lang].interactive);
+  wipText.textContent = texts[lang].wip;
 }
 
 langBtn.onclick = () => {
@@ -382,7 +338,6 @@ langBtn.onclick = () => {
   localStorage.setItem("siteLang", lang);
 
   updateLang();
-  updateLegends();
 
   if (typeof updateMenuLang === "function") {
     updateMenuLang();
@@ -390,7 +345,6 @@ langBtn.onclick = () => {
 };
 
 updateLang();
-renderMaps();
 </script>
 
 </body>
