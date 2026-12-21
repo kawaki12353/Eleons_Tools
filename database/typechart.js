@@ -56,11 +56,11 @@ const chart = {
   },
 
   Dark: {
+    Fairy: 2,
     Psychic: 2,
     Soul: 2,
     Dark: 0.5,
-    Martial: 0.5,
-    Fairy: 0.5
+    Martial: 0.5
   },
 
   Frost: {
