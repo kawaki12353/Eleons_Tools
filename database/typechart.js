@@ -73,6 +73,7 @@ const chart = {
   },
 
   Air: {
+    Bug: 2,
     Flora: 2,
     Fire: 2,
     Martial: 2,
