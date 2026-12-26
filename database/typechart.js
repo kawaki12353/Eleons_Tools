@@ -8,6 +8,7 @@ const chart = {
     Water: 2,
     Earth: 2,
     Mystic: 2,
+    Electric: 0.5,
     Flora: 0.5,
     Fire: 0.5,
     Air: 0.5,
